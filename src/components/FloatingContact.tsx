@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { site, whatsappLink } from "@/data/site";
+import { trackConversion } from "@/lib/gtag";
 import type { Dictionary } from "@/i18n/en";
 import {
   CloseIcon,
@@ -66,6 +67,7 @@ export default function FloatingContact({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={a.label}
+              onClick={() => trackConversion("contact")}
               className={`flex h-12 w-12 items-center justify-center rounded-full text-white shadow-lg ring-4 ring-white/60 transition-transform hover:scale-105 ${a.className}`}
             >
               {a.icon}

@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/en";
 import { serviceCategories } from "@/data/services";
 import { site, whatsappLink } from "@/data/site";
+import { trackConversion } from "@/lib/gtag";
 import {
   MailIcon,
   MessengerIcon,
@@ -52,10 +53,12 @@ export default function BookingForm({
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
+    trackConversion("booking");
     window.open(whatsappLink(buildMessage()), "_blank", "noopener,noreferrer");
   }
 
   function sendEmail() {
+    trackConversion("booking");
     const subject =
       locale === "vi"
         ? "Yêu cầu đặt lịch - Trần Hằng Spa"
@@ -110,6 +113,7 @@ export default function BookingForm({
             href={c.href}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackConversion("contact")}
             className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold transition-transform hover:-translate-y-0.5 ${c.className}`}
           >
             {c.icon}
