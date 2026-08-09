@@ -73,12 +73,23 @@ const config: Config = {
           "0%,100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-8px)" },
         },
+        "cta-pulse": {
+          "0%,100%": {
+            boxShadow:
+              "0 14px 34px -12px rgba(133,96,37,0.6), 0 0 0 0 rgba(190,145,56,0.45)",
+          },
+          "50%": {
+            boxShadow:
+              "0 16px 38px -12px rgba(133,96,37,0.7), 0 0 0 12px rgba(190,145,56,0)",
+          },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.8s cubic-bezier(0.22,1,0.36,1) both",
         "fade-in": "fade-in 1s ease both",
         "ken-burns": "ken-burns 14s ease-out both",
         float: "float 5s ease-in-out infinite",
+        "cta-pulse": "cta-pulse 2.2s ease-in-out infinite",
       },
     },
   },

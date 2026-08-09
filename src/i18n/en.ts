@@ -194,6 +194,17 @@ export const en = {
     from: "from",
     book: "Book this",
     note: "All prices in VND · Combos offer the best value · Please arrive 5 minutes early.",
+    menu: {
+      eyebrow: "Our menu",
+      title: "Browse the full menu",
+      subtitle:
+        "Tap any page to view it full-size. Prices in English, Vietnamese & Korean.",
+      view: "View menu",
+      hint: "Tap to zoom",
+      close: "Close",
+      prev: "Previous",
+      next: "Next",
+    },
   },
 
   common: {

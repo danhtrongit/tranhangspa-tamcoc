@@ -193,6 +193,17 @@ export const vi: Dictionary = {
     from: "từ",
     book: "Đặt ngay",
     note: "Tất cả giá theo VND · Combo tiết kiệm nhất · Vui lòng đến sớm 5 phút.",
+    menu: {
+      eyebrow: "Bảng menu",
+      title: "Xem trọn bộ menu",
+      subtitle:
+        "Chạm vào từng trang để xem cỡ lớn. Giá bằng Anh – Việt – Hàn.",
+      view: "Xem menu",
+      hint: "Chạm để phóng to",
+      close: "Đóng",
+      prev: "Trước",
+      next: "Sau",
+    },
   },
 
   common: {

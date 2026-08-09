@@ -43,6 +43,7 @@ export default function Header({
   ];
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
@@ -108,14 +109,17 @@ export default function Header({
           </button>
         </div>
       </div>
+    </header>
 
-      {/* Mobile menu */}
-      <div
-        className={`fixed inset-0 z-50 lg:hidden ${
-          open ? "pointer-events-auto" : "pointer-events-none"
-        }`}
-        aria-hidden={!open}
-      >
+    {/* Mobile menu — rendered OUTSIDE <header> so the header's backdrop-blur
+        (which becomes a containing block for fixed descendants) doesn't
+        collapse this full-screen overlay to the header's height. */}
+    <div
+      className={`fixed inset-0 z-[60] lg:hidden ${
+        open ? "pointer-events-auto" : "pointer-events-none"
+      }`}
+      aria-hidden={!open}
+    >
         <div
           className={`absolute inset-0 bg-ink/40 transition-opacity duration-300 ${
             open ? "opacity-100" : "opacity-0"
@@ -175,6 +179,6 @@ export default function Header({
           </div>
         </div>
       </div>
-    </header>
+    </>
   );
 }

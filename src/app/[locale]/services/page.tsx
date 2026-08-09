@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import Reveal from "@/components/Reveal";
 import PriceMenu from "@/components/sections/PriceMenu";
-import { LotusIcon } from "@/components/icons";
+import MenuGallery from "@/components/MenuGallery";
+import { ArrowRightIcon, LotusIcon } from "@/components/icons";
 
 export async function generateMetadata({
   params,
@@ -61,7 +63,20 @@ export default async function ServicesPage({
         </div>
       </section>
 
+      <MenuGallery t={t.menu} />
+
       <PriceMenu locale={loc} t={t} />
+
+      {/* Mobile sticky booking CTA — big, always reachable, gently pulsing */}
+      <div className="fixed bottom-4 left-4 right-[84px] z-30 lg:hidden">
+        <Link
+          href={`/${loc}#booking`}
+          className="animate-cta-pulse flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full bg-gold-600 text-base font-bold text-white transition-transform active:scale-[0.98]"
+        >
+          {dict.nav.book}
+          <ArrowRightIcon className="h-5 w-5" />
+        </Link>
+      </div>
     </>
   );
 }
