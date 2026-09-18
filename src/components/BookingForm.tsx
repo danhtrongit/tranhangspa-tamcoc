@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/en";
 import { serviceCategories } from "@/data/services";
 import { site, whatsappLink } from "@/data/site";
 import { trackConversion } from "@/lib/gtag";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   MailIcon,
   MessengerIcon,
@@ -13,6 +15,7 @@ import {
   WhatsappIcon,
   ZaloIcon,
 } from "./icons";
+import { Calendar, Users, Clock, FileText, Sparkles } from "lucide-react";
 
 export default function BookingForm({
   locale,
@@ -30,6 +33,54 @@ export default function BookingForm({
     people: "1",
     notes: "",
   });
+
+  useEffect(() => {
+    function applyPrefill(raw: string) {
+      if (!raw) return;
+      try {
+        const decoded = decodeURIComponent(raw);
+        if (decoded.includes("service=")) {
+          const params = new URLSearchParams(decoded.split("?")[1] || decoded);
+          const svc = params.get("service");
+          const dur = params.get("duration");
+          const price = params.get("price");
+          if (svc) {
+            let label = svc;
+            if (dur && price) label += ` (${dur}' - ${price}k)`;
+            else if (dur) label += ` (${dur}')`;
+            setForm((f) => ({ ...f, service: label }));
+          }
+        } else if (decoded.length > 1) {
+          setForm((f) => ({ ...f, service: decoded }));
+        }
+      } catch {}
+    }
+
+    if (typeof window !== "undefined") {
+      const hash = window.location.hash;
+      if (hash.includes("?")) {
+        applyPrefill(hash.substring(hash.indexOf("?")));
+      } else if (window.location.search) {
+        applyPrefill(window.location.search);
+      }
+    }
+
+    function onPrefillEvent(e: Event) {
+      const detail = (e as CustomEvent).detail;
+      if (detail?.service) {
+        let label = detail.service;
+        if (detail.duration && detail.price) {
+          label += ` (${detail.duration}' - ${detail.price}k)`;
+        } else if (detail.duration) {
+          label += ` (${detail.duration}')`;
+        }
+        setForm((f) => ({ ...f, service: label }));
+      }
+    }
+
+    window.addEventListener("prefill-booking", onPrefillEvent);
+    return () => window.removeEventListener("prefill-booking", onPrefillEvent);
+  }, []);
 
   function update<K extends keyof typeof form>(key: K, value: string) {
     setForm((f) => ({ ...f, [key]: value }));
@@ -72,40 +123,44 @@ export default function BookingForm({
     {
       label: t.channels.whatsapp,
       href: whatsappLink(t.defaultMessage),
-      className: "bg-[#25D366] text-white",
+      className: "bg-[#25D366] text-white hover:bg-[#1EBE5D]",
       icon: <WhatsappIcon className="h-5 w-5" />,
     },
     {
       label: t.channels.call,
       href: site.tel,
-      className: "bg-gold-600 text-white",
+      className: "bg-gold-600 text-white hover:bg-gold-700",
       icon: <PhoneIcon className="h-4 w-4" />,
     },
     {
       label: t.channels.zalo,
       href: site.zalo,
-      className: "bg-[#0068FF] text-white",
+      className: "bg-[#0068FF] text-white hover:bg-[#0052cc]",
       icon: <ZaloIcon className="h-5 w-5" />,
     },
     {
       label: t.channels.messenger,
       href: site.messenger,
-      className: "bg-[#0084FF] text-white",
+      className: "bg-[#0084FF] text-white hover:bg-[#006ee6]",
       icon: <MessengerIcon className="h-5 w-5" />,
     },
   ];
 
   const inputClass =
-    "w-full rounded-xl border border-line bg-cream/50 px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-gold-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold-200";
+    "w-full rounded-2xl border border-line bg-cream/50 px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-gold-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold-200 transition-all";
   const labelClass =
     "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-charcoal";
 
   return (
     <div className="rounded-3xl border border-line bg-white p-6 shadow-card sm:p-8">
       {/* Quick channels */}
-      <p className="text-xs font-semibold uppercase tracking-widest2 text-gold-700">
-        {t.quick}
-      </p>
+      <div className="flex items-center gap-2">
+        <Sparkles className="h-4 w-4 text-gold-500" />
+        <p className="text-xs font-semibold uppercase tracking-widest2 text-gold-700">
+          {t.quick}
+        </p>
+      </div>
+
       <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {channels.map((c) => (
           <a
@@ -114,7 +169,7 @@ export default function BookingForm({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackConversion("contact")}
-            className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold transition-transform hover:-translate-y-0.5 ${c.className}`}
+            className={`flex items-center justify-center gap-1.5 rounded-2xl px-3 py-3 text-xs font-semibold transition-all hover:scale-[1.02] shadow-sm ${c.className}`}
           >
             {c.icon}
             {c.label}
@@ -134,25 +189,25 @@ export default function BookingForm({
             <label className={labelClass} htmlFor="bk-name">
               {t.form.name}
             </label>
-            <input
+            <Input
               id="bk-name"
-              className={inputClass}
               placeholder={t.form.namePlaceholder}
               value={form.name}
               onChange={(e) => update("name", e.target.value)}
               required
+              className="rounded-2xl"
             />
           </div>
           <div>
             <label className={labelClass} htmlFor="bk-phone">
               {t.form.phone}
             </label>
-            <input
+            <Input
               id="bk-phone"
-              className={inputClass}
               placeholder={t.form.phonePlaceholder}
               value={form.phone}
               onChange={(e) => update("phone", e.target.value)}
+              className="rounded-2xl"
             />
           </div>
         </div>
@@ -168,6 +223,10 @@ export default function BookingForm({
             onChange={(e) => update("service", e.target.value)}
           >
             <option value="">{t.form.servicePlaceholder}</option>
+            {form.service &&
+              !serviceCategories.some((c) =>
+                c.items.some((i) => i.name[locale] === form.service),
+              ) && <option value={form.service}>{form.service}</option>}
             {serviceCategories.map((c) => (
               <optgroup key={c.id} label={c.name[locale]}>
                 {c.items.map((item) => (
@@ -183,7 +242,10 @@ export default function BookingForm({
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <label className={labelClass} htmlFor="bk-date">
-              {t.form.date}
+              <span className="inline-flex items-center gap-1">
+                <Calendar className="h-3 w-3 text-gold-600" />
+                {t.form.date}
+              </span>
             </label>
             <input
               id="bk-date"
@@ -195,7 +257,10 @@ export default function BookingForm({
           </div>
           <div>
             <label className={labelClass} htmlFor="bk-time">
-              {t.form.time}
+              <span className="inline-flex items-center gap-1">
+                <Clock className="h-3 w-3 text-gold-600" />
+                {t.form.time}
+              </span>
             </label>
             <input
               id="bk-time"
@@ -207,7 +272,10 @@ export default function BookingForm({
           </div>
           <div>
             <label className={labelClass} htmlFor="bk-people">
-              {t.form.people}
+              <span className="inline-flex items-center gap-1">
+                <Users className="h-3 w-3 text-gold-600" />
+                {t.form.people}
+              </span>
             </label>
             <select
               id="bk-people"
@@ -226,7 +294,10 @@ export default function BookingForm({
 
         <div>
           <label className={labelClass} htmlFor="bk-notes">
-            {t.form.notes}
+            <span className="inline-flex items-center gap-1">
+              <FileText className="h-3 w-3 text-gold-600" />
+              {t.form.notes}
+            </span>
           </label>
           <textarea
             id="bk-notes"
@@ -238,19 +309,24 @@ export default function BookingForm({
           />
         </div>
 
-        <div className="flex flex-col gap-3 pt-1 sm:flex-row">
-          <button type="submit" className="btn-primary flex-1">
+        <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+          <Button
+            type="submit"
+            className="flex-1 bg-[#25D366] text-white hover:bg-[#1EBE5D] h-12 text-sm font-semibold shadow-md gap-2"
+          >
             <WhatsappIcon className="h-5 w-5" />
             {t.form.submitWhatsapp}
-          </button>
-          <button
+          </Button>
+
+          <Button
             type="button"
+            variant="ghost"
             onClick={sendEmail}
-            className="btn-ghost flex-1"
+            className="flex-1 h-12 ring-1 ring-line text-ink hover:bg-white gap-2"
           >
             <MailIcon className="h-4 w-4" />
             {t.form.submit}
-          </button>
+          </Button>
         </div>
       </form>
     </div>

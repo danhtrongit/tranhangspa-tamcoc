@@ -6,6 +6,37 @@
   :root {
     --font-inter: "Inter", system-ui, sans-serif;
     --font-cormorant: "Cormorant Garamond", Georgia, serif;
+
+    /* Shadcn UI tokens mapped to botanical luxury palette */
+    --background: 38 64% 96%; /* cream #FBF7F0 */
+    --foreground: 33 15% 15%; /* ink #2B2620 */
+
+    --card: 0 0% 100%; /* ivory #FFFFFF */
+    --card-foreground: 33 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 33 15% 15%;
+
+    --primary: 38 58% 41%; /* gold-600 #A5792C */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 42 67% 92%; /* gold-100/sand tint */
+    --secondary-foreground: 38 58% 28%;
+
+    --muted: 42 35% 93%;
+    --muted-foreground: 33 14% 34%; /* deep readable earth #635748 */
+
+    --accent: 42 67% 90%; /* gold-200 tint */
+    --accent-foreground: 38 58% 28%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 38 41% 87%; /* line #EDE3D1 */
+    --input: 38 41% 87%;
+    --ring: 40 54% 48%; /* gold-500 #BE9138 */
+
+    --radius: 1rem;
   }
 
   html {

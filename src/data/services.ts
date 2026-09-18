@@ -1,6 +1,6 @@
-// Full service menu for Tran Hang Spa, transcribed from the printed menu (2026 prices).
-// All prices are expressed in THOUSANDS of VND (e.g. 400 => 400,000₫).
-// Structure mirrors the 9 printed menu pages (see /public/images/menu).
+// Full service menu for Tran Hang Spa, transcribed from the 12-page printed menu (2026 prices).
+// All prices are expressed in THOUSANDS of VND (e.g. 300 => 300,000₫).
+// Structure mirrors the 12 printed menu pages (see /public/images/menu/menu-1.webp to menu-12.webp).
 
 export type Bilingual = { en: string; vi: string };
 
@@ -15,6 +15,7 @@ export type ServiceItem = {
   priceRange?: [number, number];
   image?: string;
   signature?: boolean;
+  bestseller?: boolean;
 };
 
 export type ServiceCategory = {
@@ -30,24 +31,41 @@ export const serviceCategories: ServiceCategory[] = [
     id: "body",
     name: { en: "Body Massage", vi: "Mát Xa Toàn Thân" },
     blurb: {
-      en: "Full-body therapies that melt away tension and restore your energy.",
-      vi: "Liệu trình toàn thân giúp tan căng thẳng và phục hồi năng lượng.",
+      en: "Full-body therapies that melt away tension, boost circulation and restore vital energy.",
+      vi: "Liệu trình toàn thân giúp giải tỏa căng thẳng, lưu thông khí huyết và phục hồi năng lượng.",
     },
-    image: "/images/gallery/relax.jpg",
+    image: "/images/gallery/interior.jpg",
     items: [
+      {
+        id: "aroma-massage",
+        name: { en: "Aroma Massage", vi: "Mát Xa Hương Thơm (Aroma)" },
+        desc: {
+          en: "A gentle, relaxing essential oil massage that soothes muscles, calms the mind and promotes deep sleep.",
+          vi: "Mát xa tinh dầu thiên nhiên nhẹ nhàng, thư giãn cơ bắp, giải tỏa mệt mỏi và giúp ngủ ngon giấc.",
+        },
+        durations: [
+          { min: 45, price: 260 },
+          { min: 60, price: 300 },
+          { min: 75, price: 400 },
+          { min: 90, price: 500 },
+          { min: 120, price: 600 },
+        ],
+        image: "/images/gallery/relax.jpg",
+        bestseller: true,
+      },
       {
         id: "vietnamese-massage",
         name: { en: "Vietnamese Massage", vi: "Mát Xa Việt Nam" },
         desc: {
-          en: "A gentle, deeply relaxing full-body massage that leaves you feeling completely refreshed.",
-          vi: "Mát xa toàn thân nhẹ nhàng, thư giãn sâu, cho cảm giác sảng khoái trọn vẹn.",
+          en: "A traditional massage incorporating coconut and ginger oil, featuring light-to-medium pressure to soothe the body.",
+          vi: "Liệu pháp mát xa truyền thống kết hợp dầu dừa và dầu gừng, lực vừa phải giúp thư giãn toàn thân.",
         },
         durations: [
-          { min: 60, price: 300 },
-          { min: 75, price: 350 },
-          { min: 90, price: 500 },
-          { min: 120, price: 650 },
-          { min: 180, price: 800 },
+          { min: 45, price: 280 },
+          { min: 60, price: 320 },
+          { min: 75, price: 420 },
+          { min: 90, price: 520 },
+          { min: 120, price: 620 },
         ],
         image: "/images/gallery/interior.jpg",
       },
@@ -55,34 +73,23 @@ export const serviceCategories: ServiceCategory[] = [
         id: "thai-massage",
         name: { en: "Thai Massage", vi: "Mát Xa Thái" },
         desc: {
-          en: "Light-to-medium pressure working deep into the muscles to boost circulation, release stress and restore your energy.",
-          vi: "Lực vừa phải tác động sâu vào cơ, tăng tuần hoàn, giải toả căng thẳng và phục hồi năng lượng.",
+          en: "Thai oil massage employs light, moderate to firm pressure working deeply into muscle tissue for physical vitality.",
+          vi: "Mát xa dầu kiểu Thái với lực đa dạng tác động sâu vào mô cơ, mang lại cảm giác thư thái và dẻo dai.",
         },
         durations: [
+          { min: 45, price: 350 },
           { min: 60, price: 400 },
           { min: 75, price: 450 },
           { min: 90, price: 550 },
-          { min: 120, price: 700 },
-          { min: 180, price: 900 },
+          { min: 120, price: 750 },
         ],
       },
-    ],
-  },
-  {
-    id: "vip-body",
-    name: { en: "VIP Body Massage", vi: "Mát Xa Cao Cấp" },
-    blurb: {
-      en: "Our premium signature treatments for the deepest relaxation.",
-      vi: "Những liệu trình cao cấp đặc trưng cho sự thư giãn sâu nhất.",
-    },
-    image: "/images/services/herbal.jpg",
-    items: [
       {
         id: "hot-stone-massage",
         name: { en: "Hot Stone Massage", vi: "Mát Xa Đá Nóng" },
         desc: {
-          en: "Warm basalt stones melt away tension, ease fatigue and help you sleep deeply.",
-          vi: "Đá bazan ấm làm tan căng thẳng, giảm mệt mỏi và giúp ngủ sâu.",
+          en: "Warm basalt stones and tiger balm oil improve circulation while alleviating chronic fatigue and muscle tension.",
+          vi: "Đá bazan hấp nóng kết hợp dầu cù là giúp lưu thông máu, xua tan cảm giác mỏi mệt tức thì.",
         },
         durations: [
           { min: 60, price: 500 },
@@ -96,36 +103,181 @@ export const serviceCategories: ServiceCategory[] = [
       {
         id: "herbal-therapy",
         name: {
-          en: "Signature Herbal Massage",
+          en: "Signature Herbal Massage Therapy",
           vi: "Trị Liệu Thảo Dược Trần Hằng",
         },
         signature: true,
+        bestseller: true,
         desc: {
-          en: "Our signature deep-tissue herbal therapy: relieves pain, improves circulation, releases toxins and restores the whole body.",
-          vi: "Liệu trình trị liệu thảo dược chuyên sâu đặc trưng: giảm đau, tăng tuần hoàn, thải độc và phục hồi toàn thân.",
+          en: "Our flagship therapy: warm herbal compresses and essential oils release stubborn muscle knots and toxins.",
+          vi: "Liệu trình độc quyền: chườm túi thảo dược nóng kết hợp ấn huyệt chuyên sâu giúp giải cơ và thải độc.",
         },
         durations: [
           { min: 60, price: 600 },
           { min: 75, price: 650 },
           { min: 90, price: 750 },
           { min: 120, price: 850 },
-          { min: 180, price: 950 },
+          { min: 180, price: 1000 },
         ],
         image: "/images/services/herbal.jpg",
       },
       {
         id: "body-scrub",
-        name: { en: "Full-Body Scrub", vi: "Tẩy Da Chết Toàn Thân" },
+        name: { en: "Full Body Exfoliation", vi: "Tẩy Da Chết Toàn Thân" },
         desc: {
-          en: "Removes dead skin cells, unclogs pores and brightens the skin.",
-          vi: "Loại bỏ tế bào chết, thông thoáng lỗ chân lông và làm sáng da.",
+          en: "Gentle exfoliation removes dead skin cells, cleanses pores and leaves your entire skin luminous and soft.",
+          vi: "Tẩy sạch tế bào chết toàn thân, làm thông thoáng lỗ chân lông và giúp làn da mềm mại sáng khỏe.",
         },
         durations: [
+          { min: 45, price: 300 },
           { min: 60, price: 400 },
-          { min: 75, price: 450 },
-          { min: 90, price: 550 },
-          { min: 120, price: 650 },
-          { min: 180, price: 750 },
+        ],
+      },
+      {
+        id: "combo-upper-cupping",
+        name: {
+          en: "Combo Upper Body Massage & Cupping",
+          vi: "Combo Massage Thân Trên & Giác Hơi",
+        },
+        desc: {
+          en: "A targeted upper-body massage combined with authentic cupping therapy to relieve deep neck and back aches.",
+          vi: "Kết hợp massage chuyên sâu vùng cổ vai gáy lưng với liệu pháp giác hơi truyền thống xua tan nhức mỏi.",
+        },
+        durations: [
+          { min: 45, price: 400 },
+          { min: 60, price: 450 },
+          { min: 75, price: 550 },
+          { min: 90, price: 650 },
+        ],
+      },
+      {
+        id: "combo-body-sauna",
+        name: {
+          en: "Full Body Massage & Sauna Combo",
+          vi: "Gói Massage Toàn Thân & Xông Hơi",
+        },
+        desc: {
+          en: "A luxurious detox package pairing warm steam therapy with our restoring full-body massage.",
+          vi: "Gói phục hồi cao cấp kết hợp xông hơi thải độc và mát xa toàn thân thư thái.",
+        },
+        durations: [
+          { min: 75, price: 600 },
+          { min: 90, price: 750 },
+          { min: 120, price: 850 },
+          { min: 180, price: 1000 },
+        ],
+      },
+    ],
+  },
+  {
+    id: "combos",
+    name: { en: "Trần Hằng Spa Combos", vi: "Gói Combo Spa & Trị Liệu" },
+    blurb: {
+      en: "Curated treatment packages that bundle our most-loved therapies at the best value.",
+      vi: "Những gói liệu trình kết hợp tối ưu giúp bạn trải nghiệm spa toàn diện với mức giá tiết kiệm nhất.",
+    },
+    image: "/images/gallery/guests-foot-spa.jpg",
+    items: [
+      {
+        id: "combo-1",
+        name: { en: "Trần Hằng Spa Combo 1", vi: "Trần Hằng Spa Combo 1" },
+        bestseller: true,
+        desc: {
+          en: "Body massage + Facial treatment — total restoration for your body and face.",
+          vi: "Mát xa body thư giãn + Chăm sóc điều trị da mặt tươi sáng.",
+        },
+        durations: [
+          { min: 100, price: 690 },
+          { min: 130, price: 890 },
+        ],
+        image: "/images/gallery/guests-foot-spa.jpg",
+      },
+      {
+        id: "combo-2",
+        name: { en: "Trần Hằng Spa Combo 2", vi: "Trần Hằng Spa Combo 2" },
+        desc: {
+          en: "Full body scrub + Body massage — smooth glowing skin and relaxed muscles.",
+          vi: "Tẩy da chết toàn thân + Mát xa body thư giãn.",
+        },
+        durations: [
+          { min: 100, price: 690 },
+          { min: 130, price: 890 },
+        ],
+      },
+      {
+        id: "combo-3",
+        name: { en: "Trần Hằng Spa Combo 3", vi: "Trần Hằng Spa Combo 3" },
+        signature: true,
+        bestseller: true,
+        desc: {
+          en: "Full body scrub + Vietnamese body massage + Purifying facial treatment — 160 minutes of pure bliss.",
+          vi: "Tẩy da chết body + Mát xa body Việt Nam + Điều trị da mặt chuyên sâu — trọn vẹn 160 phút hoàn hảo.",
+        },
+        durations: [{ min: 160, price: 990 }],
+      },
+      {
+        id: "cupping-therapy",
+        name: { en: "Cupping Therapy", vi: "Giác Hơi Truyền Thống" },
+        desc: {
+          en: "Traditional vacuum cupping to enhance circulation and relieve back stiffness.",
+          vi: "Liệu pháp giác hơi cổ truyền giúp hút độc tố, giải hàn và làm dịu đau nhức lưng.",
+        },
+        flatPrice: 250,
+      },
+      {
+        id: "sauna",
+        name: { en: "Herbal Sauna", vi: "Xông Hơi Thảo Dược" },
+        desc: {
+          en: "Detoxifying steam infused with aromatic Vietnamese herbs.",
+          vi: "Xông hơi nước nóng với thảo dược thơm ngát, mở lỗ chân lông và thanh lọc cơ thể.",
+        },
+        flatPrice: 200,
+      },
+    ],
+  },
+  {
+    id: "foot",
+    name: { en: "Foot Massage", vi: "Mát Xa Chân" },
+    blurb: {
+      en: "Relieve tired soles and aching calves after cycling or walking the landscapes of Tam Coc.",
+      vi: "Xua tan nhức mỏi bàn chân và bắp chuối sau hành trình tham quan hang múa, đầm lúa Tam Cốc.",
+    },
+    image: "/images/services/foot.png",
+    items: [
+      {
+        id: "foot-oil",
+        name: { en: "Foot Massage with Oil", vi: "Mát Xa Chân Với Dầu" },
+        desc: {
+          en: "A soothing reflexology massage using aromatic massage oil.",
+          vi: "Bấm huyệt bàn chân với tinh dầu thơm thư giãn sâu.",
+        },
+        durations: [
+          { min: 15, price: 100 },
+          { min: 30, price: 150 },
+          { min: 45, price: 250 },
+          { min: 60, price: 300 },
+          { min: 90, price: 400 },
+        ],
+        image: "/images/services/foot.png",
+      },
+      {
+        id: "foot-hotstone",
+        name: {
+          en: "Foot Massage with Tiger Balm, Hot Stones & Herbal Remedies",
+          vi: "Mát Xa Chân Đá Nóng, Dầu Cù Là & Thảo Dược",
+        },
+        signature: true,
+        bestseller: true,
+        desc: {
+          en: "Our best-selling foot care: hot basalt stones, herbal compresses and tiger balm at an unbeatable price.",
+          vi: "Gói chân được yêu thích nhất: đá nóng ấm, thảo dược và dầu cù là xoa dịu đôi chân mệt mỏi.",
+        },
+        durations: [
+          { min: 15, price: 100 },
+          { min: 30, price: 150 },
+          { min: 45, price: 250 },
+          { min: 60, price: 300 },
+          { min: 90, price: 400 },
         ],
       },
     ],
@@ -134,14 +286,35 @@ export const serviceCategories: ServiceCategory[] = [
     id: "upper-body",
     name: { en: "Upper Body Massage", vi: "Mát Xa Thân Trên" },
     blurb: {
-      en: "Head, neck, shoulder and back care with natural oils and warm herbs.",
-      vi: "Chăm sóc đầu, cổ, vai, lưng với tinh dầu tự nhiên và thảo dược ấm.",
+      en: "Focused deep pressure on head, neck, shoulders and back for immediate stress relief.",
+      vi: "Tập trung xoa bóp, ấn huyệt chuyên sâu vùng đầu, cổ, vai, gáy và lưng giúp giải toả áp lực nhanh chóng.",
     },
     image: "/images/gallery/interior.jpg",
     items: [
       {
+        id: "head-face-massage",
+        name: { en: "Head and Face Massage", vi: "Mát Xa Đầu và Mặt" },
+        desc: {
+          en: "Relieves mental tension, clears the mind and soothes tired facial muscles.",
+          vi: "Giải toả căng thẳng thần kinh, thư giãn mắt và làm dịu các cơ mặt.",
+        },
+        durations: [
+          { min: 30, price: 200 },
+          { min: 45, price: 250 },
+          { min: 60, price: 350 },
+          { min: 90, price: 500 },
+        ],
+      },
+      {
         id: "neck-shoulder-back",
-        name: { en: "Neck · Shoulder · Back", vi: "Cổ – Vai – Lưng" },
+        name: {
+          en: "Neck, Shoulder and Back Massage",
+          vi: "Mát Xa Cổ, Vai, Gáy và Lưng",
+        },
+        desc: {
+          en: "Targets deep knots and tight muscles caused by desk posture or traveling.",
+          vi: "Tác động vào các điểm co thắt cơ vùng cổ vai gáy, xua tan ê buốt mỏi mệt.",
+        },
         durations: [
           { min: 30, price: 200 },
           { min: 45, price: 250 },
@@ -153,8 +326,12 @@ export const serviceCategories: ServiceCategory[] = [
       {
         id: "head-neck-shoulder-hand",
         name: {
-          en: "Head · Neck · Shoulder · Hand",
-          vi: "Đầu – Cổ – Vai – Tay",
+          en: "Head, Neck, Shoulder and Hand Massage",
+          vi: "Mát Xa Đầu, Cổ, Vai và Tay",
+        },
+        desc: {
+          en: "Complete upper-body rejuvenation releasing tension down to your fingertips.",
+          vi: "Liệu trình chăm sóc toàn diện từ đỉnh đầu, cổ vai gáy đến các khớp ngón tay.",
         },
         durations: [
           { min: 30, price: 200 },
@@ -166,84 +343,62 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
-    id: "foot",
-    name: { en: "Foot Massage", vi: "Mát Xa Chân" },
+    id: "hair-wash",
+    name: { en: "Head Washing & Scalp Care", vi: "Gội Đầu Dưỡng Sinh" },
     blurb: {
-      en: "Your feet carry you all day — let us take care of them.",
-      vi: "Đôi chân nâng đỡ bạn cả ngày — hãy để chúng tôi chăm sóc.",
+      en: "Herbal shampoo rituals with scalp massage, face cleansing and gentle blow dry.",
+      vi: "Trải nghiệm gội đầu thảo mộc dưỡng sinh kết hợp massage mặt, ấn huyệt đầu sảng khoái.",
     },
-    image: "/images/services/foot.png",
+    image: "/images/services/hair-wash.jpg",
     items: [
       {
-        id: "foot-oil",
-        name: { en: "Foot Massage with Oil", vi: "Mát Xa Chân Với Dầu" },
+        id: "basic-hair-wash",
+        name: { en: "Basic Hair Wash", vi: "Gội Đầu Cơ Bản" },
         desc: {
-          en: "Soothing reflexology with warm aromatic oil.",
-          vi: "Bấm huyệt bàn chân thư giãn với dầu thơm ấm.",
+          en: "Wash the scalp thoroughly with shampoo and complete blow dry.",
+          vi: "Gội sạch sâu da đầu và sấy khô gọn gàng.",
         },
-        durations: [
-          { min: 15, price: 100 },
-          { min: 30, price: 150 },
-          { min: 45, price: 200 },
-          { min: 60, price: 300 },
-          { min: 90, price: 400 },
-        ],
-        image: "/images/services/foot.png",
+        priceRange: [80, 100],
       },
       {
-        id: "foot-hotstone",
+        id: "premium-hair-wash",
         name: {
-          en: "Hot Stone & Herbal Foot Massage",
-          vi: "Mát Xa Chân Đá Nóng & Thảo Dược",
+          en: "Premium Hair Washing Service (Herbal)",
+          vi: "Gội Đầu Dưỡng Sinh Thảo Dược Cao Cấp",
         },
+        signature: true,
+        bestseller: true,
         desc: {
-          en: "Reflexology enhanced with hot stones and a herbal compress.",
-          vi: "Bấm huyệt kết hợp đá nóng và túi chườm thảo dược.",
+          en: "Face cleansing & massage, face mask, herbal eye mask, scalp acupressure, hair conditioning, neck-shoulder massage & blow dry.",
+          vi: "Rửa & massage mặt, đắp mặt nạ, mặt nạ mắt thảo dược, bấm huyệt da đầu, ủ dưỡng tóc mềm mượt, massage cổ vai gáy và sấy khô.",
         },
         durations: [
-          { min: 15, price: 150 },
           { min: 30, price: 200 },
           { min: 45, price: 250 },
-          { min: 60, price: 350 },
+          { min: 60, price: 300 },
           { min: 90, price: 450 },
         ],
+        image: "/images/services/hair-wash.jpg",
       },
     ],
   },
   {
-    id: "hair-facial",
-    name: { en: "Hair Wash & Facial Care", vi: "Gội Đầu & Chăm Sóc Da Mặt" },
+    id: "facial",
+    name: { en: "Facial Skin Care", vi: "Chăm Sóc Da Mặt" },
     blurb: {
-      en: "Cleanse, refresh and glow — for your hair and skin.",
-      vi: "Làm sạch, thư giãn và rạng rỡ — cho tóc và làn da của bạn.",
+      en: "Deep-cleansing, facial steaming and rejuvenating masks for radiant, youthful skin.",
+      vi: "Làm sạch sâu, xông hơi thải độc và đắp mặt nạ giúp da sáng mịn, đàn hồi tự nhiên.",
     },
     image: "/images/services/facial.png",
     items: [
       {
-        id: "head-wash",
-        name: {
-          en: "Herbal Hair Wash & Head Massage",
-          vi: "Gội Đầu Dưỡng Sinh",
-        },
-        desc: {
-          en: "Shampoo ritual with face, neck and shoulder massage — improves circulation, reduces stress and leaves you instantly refreshed.",
-          vi: "Gội đầu kết hợp massage mặt, cổ, vai — tăng tuần hoàn, giảm căng thẳng, sảng khoái tức thì.",
-        },
-        durations: [
-          { min: 15, price: 100 },
-          { min: 30, price: 200 },
-          { min: 45, price: 250 },
-          { min: 60, price: 300 },
-          { min: 90, price: 350 },
-        ],
-        image: "/images/services/hair-wash.jpg",
-      },
-      {
         id: "facial-combo",
-        name: { en: "Facial Skin Care Combo", vi: "Chăm Sóc Da Mặt" },
+        name: { en: "Facial Skin Care Combo", vi: "Chăm Sóc & Trị Liệu Da Mặt Toàn Diện" },
+        signature: true,
+        bestseller: true,
         desc: {
-          en: "Makeup removal, cleansing, exfoliation, full facial massage, steaming, deep-pore extraction, lifting massage and mask — for brighter, firmer, younger-looking skin.",
-          vi: "Tẩy trang, làm sạch, tẩy tế bào chết, massage mặt, xông hơi, hút mụn sâu, nâng cơ và đắp mặt nạ — cho làn da sáng, săn chắc, trẻ trung.",
+          en: "10-step treatment: makeup removal, face washing, exfoliation, facial massage, steaming, suction of dirt, acne extraction, toxin elimination, lifting massage & mask.",
+          vi: "Quy trình 10 bước: tẩy trang, rửa mặt, tẩy tế bào chết, massage mặt, xông hơi, hút bã nhờn, lấy mụn, thải độc, nâng cơ và đắp mặt nạ dưỡng sáng.",
         },
         durations: [
           { min: 30, price: 300 },
@@ -256,111 +411,83 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
-    id: "nails",
-    name: { en: "Nail Services", vi: "Làm Móng" },
+    id: "lashes-waxing",
+    name: { en: "Eyelashes & Waxing", vi: "Mi & Tẩy Lông" },
     blurb: {
-      en: "Manicure, pedicure, gel and nail art by careful, hygienic technicians.",
-      vi: "Làm móng tay, móng chân, sơn gel và vẽ nghệ thuật, sạch sẽ và tỉ mỉ.",
-    },
-    image: "/images/services/nail.jpg",
-    items: [
-      { id: "nail-cleaning", name: { en: "Nail Cleaning", vi: "Làm Sạch Móng" }, flatPrice: 50 },
-      { id: "nail-cut", name: { en: "Nail Trim & Cuticle Care", vi: "Cắt Móng & Làm Sạch Da" }, flatPrice: 150 },
-      { id: "mani-pedi", name: { en: "Basic Manicure or Pedicure", vi: "Làm Sạch Móng Tay / Chân" }, flatPrice: 200 },
-      { id: "regular-paint", name: { en: "Regular Polish", vi: "Sơn Thường" }, flatPrice: 200 },
-      { id: "gel-polish", name: { en: "Gel Polish", vi: "Sơn Gel" }, flatPrice: 250 },
-      { id: "nail-repair", name: { en: "Nail Repair", vi: "Sửa Móng" }, flatPrice: 100 },
-      { id: "gel-removal", name: { en: "Gel Removal", vi: "Phá Sơn Gel" }, flatPrice: 150 },
-      { id: "nail-extension", name: { en: "Artificial Nail Extensions", vi: "Nối Móng Giả" }, flatPrice: 400 },
-      { id: "nail-art", name: { en: "Custom Nail Art", vi: "Vẽ Móng Theo Yêu Cầu" }, flatPrice: 500 },
-      { id: "nail-sticker", name: { en: "Nail Stickers", vi: "Dán Hình" }, flatPrice: 400 },
-      { id: "heels-scrub", name: { en: "Heel Scrub", vi: "Chà Gót Chân" }, flatPrice: 150 },
-    ],
-  },
-  {
-    id: "waxing",
-    name: { en: "Waxing & Haircut", vi: "Tẩy Lông & Cắt Tóc" },
-    blurb: {
-      en: "Smooth, gentle hair removal and haircuts for men and women.",
-      vi: "Tẩy lông nhẹ nhàng và cắt tóc cho nam và nữ.",
-    },
-    image: "/images/services/waxing.jpg",
-    items: [
-      { id: "wax-face", name: { en: "Waxing — Face", vi: "Tẩy Lông — Mặt" }, flatPrice: 200 },
-      { id: "wax-arms", name: { en: "Waxing — Arms", vi: "Tẩy Lông — Tay" }, flatPrice: 300 },
-      { id: "wax-underarms", name: { en: "Waxing — Underarms", vi: "Tẩy Lông — Nách" }, flatPrice: 300 },
-      { id: "wax-legs", name: { en: "Waxing — Legs", vi: "Tẩy Lông — Chân" }, flatPrice: 400 },
-      { id: "wax-chest", name: { en: "Waxing — Chest", vi: "Tẩy Lông — Ngực" }, flatPrice: 400 },
-      { id: "wax-back", name: { en: "Waxing — Back", vi: "Tẩy Lông — Lưng" }, flatPrice: 500 },
-      { id: "wax-bikini", name: { en: "Waxing — Bikini", vi: "Tẩy Lông — Vùng Kín" }, priceRange: [400, 700] },
-      {
-        id: "haircut-all",
-        name: { en: "Haircut for Men & Women", vi: "Cắt Tóc Nam – Nữ" },
-        desc: {
-          en: "From 250k to 700k depending on style.",
-          vi: "Từ 250k đến 700k tùy kiểu tóc.",
-        },
-        priceRange: [250, 700],
-      },
-    ],
-  },
-  {
-    id: "lashes",
-    name: { en: "Lashes & Brows", vi: "Mi & Chân Mày" },
-    blurb: {
-      en: "Lash lifts, extensions and brow tinting to frame your eyes beautifully.",
-      vi: "Uốn mi, nối mi và nhuộm chân mày tôn lên ánh mắt của bạn.",
+      en: "Gentle waxing hair removal and delicate eyelash/eyebrow styling.",
+      vi: "Dịch vụ tẩy lông êm dịu và làm đẹp mi, chân mày tự nhiên, sắc nét.",
     },
     image: "/images/services/lash.jpg",
     items: [
-      { id: "lash-lift", name: { en: "Eyelash Curling / Lash Lift", vi: "Uốn Mi" }, flatPrice: 250, image: "/images/services/lash.jpg" },
-      { id: "brow-lash-tint", name: { en: "Eyebrow & Eyelash Tinting", vi: "Nhuộm Lông Mày & Lông Mi" }, flatPrice: 250, image: "/images/services/brow-dye.jpg" },
-      { id: "lash-extension", name: { en: "Eyelash Extensions", vi: "Nối Mi" }, priceRange: [400, 800], image: "/images/services/brow.jpg" },
+      { id: "curling-eyelashes", name: { en: "Curling Eyelashes (Lash Lift)", vi: "Uốn Mi Cong" }, flatPrice: 250 },
+      { id: "eyebrow-tinting", name: { en: "Eyebrow Tinting", vi: "Nhuộm Lông Mày" }, flatPrice: 150 },
+      { id: "eyelashes-tinting", name: { en: "Eyelashes Tinting", vi: "Nhuộm Lông Mi" }, flatPrice: 150 },
+      { id: "eyelash-extensions", name: { en: "Eyelash Extensions", vi: "Nối Mi Nghệ Thuật" }, priceRange: [400, 700] },
+      { id: "wax-face", name: { en: "Waxing — Face", vi: "Tẩy Lông Mặt" }, flatPrice: 200 },
+      { id: "wax-arms", name: { en: "Waxing — Arms", vi: "Tẩy Lông Tay" }, flatPrice: 300 },
+      { id: "wax-armpit", name: { en: "Waxing — Armpit", vi: "Tẩy Lông Nách" }, flatPrice: 200 },
+      { id: "wax-half-leg", name: { en: "Waxing — Half Leg", vi: "Tẩy Lông 1/2 Chân" }, flatPrice: 300 },
+      { id: "wax-whole-leg", name: { en: "Waxing — Whole Leg", vi: "Tẩy Lông Toàn Bộ Chân" }, flatPrice: 500 },
+      { id: "wax-chest", name: { en: "Waxing — Chest", vi: "Tẩy Lông Ngực" }, flatPrice: 500 },
+      { id: "wax-back", name: { en: "Waxing — Back", vi: "Tẩy Lông Lưng" }, flatPrice: 500 },
+      { id: "wax-bikini", name: { en: "Waxing — Bikini", vi: "Tẩy Lông Vùng Kín" }, priceRange: [400, 600] },
     ],
   },
   {
-    id: "combos",
-    name: { en: "Trần Hằng Spa Combos", vi: "Gói Combo Tiết Kiệm" },
+    id: "nails-hair",
+    name: { en: "Nail Care & Haircut", vi: "Làm Móng & Cắt Tóc" },
     blurb: {
-      en: "Curated packages that pair our most-loved treatments — the best value.",
-      vi: "Gói dịch vụ kết hợp những liệu trình được yêu thích nhất — tiết kiệm nhất.",
+      en: "Hygienic manicure, gel polish, pedicure combos and professional haircuts for men and women.",
+      vi: "Chăm sóc móng sạch sẽ, sơn gel cao cấp, gói combo pedicure và cắt tóc nam nữ.",
     },
-    image: "/images/gallery/guests-foot-spa.jpg",
+    image: "/images/services/nail.jpg",
     items: [
+      { id: "nail-cleaning", name: { en: "Nail Cleaning", vi: "Làm Sạch Móng" }, flatPrice: 100 },
+      { id: "remove-gel", name: { en: "Remove Old Gel Polish", vi: "Loại Bỏ Lớp Gel Cũ" }, flatPrice: 100 },
+      { id: "remove-acrylic", name: { en: "Remove Old Hard Gel / Acrylic", vi: "Phá Móng Bột / Gel Cứng Cũ" }, flatPrice: 150 },
+      { id: "regular-paint", name: { en: "Regular Polish", vi: "Sơn Thường" }, flatPrice: 200 },
+      { id: "gel-polish", name: { en: "Gel Polish", vi: "Sơn Gel" }, flatPrice: 250 },
+      { id: "manicure-biab", name: { en: "Manicure with BIAB Gel & Color", vi: "Làm Móng Tay với Gel BIAB & Sơn Màu" }, flatPrice: 500 },
+      { id: "manicure-cat-eye", name: { en: "Manicure with Cat Eye & Color", vi: "Làm Móng Kiểu Mắt Mèo & Sơn" }, flatPrice: 400 },
+      { id: "french-manicure", name: { en: "French Manicure Gel", vi: "Sơn Gel Kiểu Pháp (French)" }, flatPrice: 400 },
+      { id: "nail-art-req", name: { en: "Nail Painting as Required", vi: "Vẽ Móng Nghệ Thuật Theo Yêu Cầu" }, flatPrice: 500 },
+      { id: "refill-full-set", name: { en: "Refill Full Set & Gel Polish", vi: "Dũa Móng (Refill) & Sơn Gel" }, flatPrice: 450 },
+      { id: "heels-scrub", name: { en: "Heels Scrub", vi: "Chà Gót Chân" }, flatPrice: 200 },
       {
-        id: "combo-1",
-        name: { en: "Combo 1 — Relax & Glow", vi: "Combo 1 — Thư Giãn & Rạng Rỡ" },
-        desc: {
-          en: "Full-body massage + facial skin care treatment.",
-          vi: "Mát xa body + chăm sóc da mặt.",
-        },
-        durations: [
-          { min: 100, price: 690 },
-          { min: 130, price: 890 },
-        ],
-        image: "/images/gallery/guests-foot-spa.jpg",
+        id: "pedicure-combo-1",
+        name: { en: "Combo 1: Normal Pedicure (Trim & Heel Scrub)", vi: "Combo 1: Cắt Tỉa & Chà Gót Chân" },
+        flatPrice: 350,
       },
       {
-        id: "combo-2",
-        name: { en: "Combo 2 — Scrub & Relax", vi: "Combo 2 — Tẩy Da Chết & Thư Giãn" },
-        desc: {
-          en: "Full-body scrub + body massage.",
-          vi: "Tẩy da chết toàn thân + mát xa body.",
-        },
-        durations: [
-          { min: 100, price: 690 },
-          { min: 130, price: 890 },
-        ],
+        id: "pedicure-combo-2",
+        name: { en: "Combo 2: Pedicure with Gel Color (Heel Scrub & Color)", vi: "Combo 2: Chà Gót & Sơn Gel Chân" },
+        flatPrice: 450,
       },
       {
-        id: "combo-3",
-        name: { en: "Combo 3 — Signature Journey", vi: "Combo 3 — Hành Trình Đặc Trưng" },
-        signature: true,
-        desc: {
-          en: "Full-body scrub + Vietnamese body massage + purifying facial treatment.",
-          vi: "Tẩy da chết + mát xa body Việt Nam + điều trị da mặt.",
+        id: "pedicure-combo-3",
+        name: {
+          en: "Combo 3: Pedicure, Foot Mask & Foot Massage (Trim, Scrub, Mask & Massage)",
+          vi: "Combo 3: Cắt Tỉa, Chà Gót, Đắp Mặt Nạ & Mát Xa Chân",
         },
-        durations: [{ min: 160, price: 990 }],
+        flatPrice: 700,
+      },
+      {
+        id: "pedicure-combo-4",
+        name: {
+          en: "Combo 4: Normal Pedicure, Foot Mask & Foot Massage (Scrub, Mask & Massage)",
+          vi: "Combo 4: Chà Gót, Đắp Mặt Nạ & Mát Xa Chân",
+        },
+        flatPrice: 600,
+      },
+      {
+        id: "haircut-men",
+        name: { en: "Haircut for Men", vi: "Cắt Tóc Nam" },
+        priceRange: [250, 400],
+      },
+      {
+        id: "haircut-women",
+        name: { en: "Haircut for Women", vi: "Cắt Tóc Nữ" },
+        priceRange: [300, 700],
       },
     ],
   },
@@ -369,11 +496,11 @@ export const serviceCategories: ServiceCategory[] = [
 // Curated highlights shown on the home page (id must match an item above).
 export const highlightIds = [
   "herbal-therapy",
-  "hot-stone-massage",
-  "foot-oil",
-  "facial-combo",
-  "vietnamese-massage",
+  "aroma-massage",
+  "foot-hotstone",
+  "premium-hair-wash",
   "combo-1",
+  "facial-combo",
 ] as const;
 
 /** Lowest price across a service item's durations / flat / range (in thousands). */
