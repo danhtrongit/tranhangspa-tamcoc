@@ -1,33 +1,23 @@
-import type { Locale } from "@/i18n/config";
-import type { ServiceItem } from "@/data/services";
+import { site } from "@/data/site";
+import { intlLocale, type Locale } from "@/i18n/config";
 
-/** Format a price given in THOUSANDS of VND, e.g. 400 -> "400,000₫". */
-export function formatVnd(thousands: number): string {
-  return `${(thousands * 1000).toLocaleString("en-US")}₫`;
+/** 300 (thousands of VND) -> "300,000₫" (grouping follows the locale). */
+export function formatVnd(thousands: number, locale: Locale = "en"): string {
+  return `${new Intl.NumberFormat(intlLocale[locale]).format(Math.round(thousands * 1000))}₫`;
 }
 
-/** Compact form, e.g. 400 -> "400K". */
-export function formatK(thousands: number): string {
-  return `${thousands}K`;
-}
-
-/** Duration label, e.g. 90 -> "90 min" / "90 phút". */
+/** 90 -> "90 min" / "90 phút" */
 export function formatMinutes(min: number, locale: Locale): string {
   return locale === "vi" ? `${min} phút` : `${min} min`;
 }
 
-/** Human-readable price for a service item (range / flat / from). */
-export function itemPriceLabel(item: ServiceItem, locale: Locale): string {
-  const from = locale === "vi" ? "từ" : "from";
-  if (item.priceRange) {
-    return `${formatVnd(item.priceRange[0])} – ${formatVnd(item.priceRange[1])}`;
-  }
-  if (typeof item.flatPrice === "number") {
-    return formatVnd(item.flatPrice);
-  }
-  if (item.durations?.length) {
-    const min = Math.min(...item.durations.map((d) => d.price));
-    return `${from} ${formatVnd(min)}`;
-  }
-  return "";
+/** Fill {placeholders}: fill("Hi {name}", { name: "Ana" }) */
+export function fill(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (m, k) => (k in values ? String(values[k]) : m));
+}
+
+/** Google rating and review count in the locale's number style: 4.9 / 2,900+ (en), 4,9 / 2.900+ (de, vi). */
+export function ratingText(locale: Locale): { rating: string; count: string } {
+  const nf = new Intl.NumberFormat(intlLocale[locale], { useGrouping: "always" } as Intl.NumberFormatOptions);
+  return { rating: nf.format(site.rating), count: `${nf.format(site.reviewCount)}+` };
 }

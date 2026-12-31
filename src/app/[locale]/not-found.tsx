@@ -1,25 +1,18 @@
-import Link from "next/link";
-import { ArrowRightIcon, LotusIcon } from "@/components/icons";
+"use client";
+
+import { useMessages } from "@/components/layout/Messages";
 
 export default function NotFound() {
+  const { locale, notFound: t, prices } = useMessages();
   return (
-    <section className="flex min-h-[70vh] items-center justify-center bg-cream px-6 pt-24 text-center">
-      <div>
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gold-100 text-gold-600">
-          <LotusIcon className="h-8 w-8" />
-        </span>
-        <p className="mt-6 font-serif text-6xl text-gold-700">404</p>
-        <h1 className="mt-2 font-serif text-2xl text-ink">
-          Page not found · Không tìm thấy trang
-        </h1>
-        <p className="mx-auto mt-3 max-w-md text-sm text-muted">
-          The page you are looking for may have moved. Let&apos;s get you back to
-          a place of calm.
-        </p>
-        <Link href="/en" className="btn-primary mt-8">
-          Back to home
-          <ArrowRightIcon className="h-4 w-4" />
-        </Link>
+    <section className="bg-sun">
+      <div className="container flex min-h-[60vh] flex-col items-start justify-center py-16">
+        <h1 className="h1 max-w-2xl">{t.title}</h1>
+        <p className="mt-4 max-w-xl text-lg">{t.body}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href={`/${locale}/services`} className="btn bg-ink text-white">{prices}</a>
+          <a href={`/${locale}`} className="btn-line">{t.home}</a>
+        </div>
       </div>
     </section>
   );

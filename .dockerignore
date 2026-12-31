@@ -1,5 +1,6 @@
 node_modules
 .next
+.next-*
 .git
 .gitignore
 npm-debug.log*
@@ -11,4 +12,9 @@ menu
 .playwright-mcp
 README.md
 *.md
+docs
+tests
+*.tsbuildinfo
 .env*
+# never bake a local booking database into the image
+data

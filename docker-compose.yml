@@ -1,0 +1,20 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+    ports:
+      # only this machine: nginx in front adds HTTPS
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - thspa-data:/data
+
+volumes:
+  # holds all bookings: never run "docker compose down -v"
+  thspa-data:
+    name: thspa-data

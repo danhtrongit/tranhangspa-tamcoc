@@ -36,3 +36,8 @@ next-env.d.ts
 
 # source reference photos (raw menu scans — transcribed into src/data/services.ts)
 /menu/
+
+# booking database
+/data/
+
+/.next-*/

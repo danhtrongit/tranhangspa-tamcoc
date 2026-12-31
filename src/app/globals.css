@@ -3,159 +3,67 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --font-inter: "Inter", system-ui, sans-serif;
-    --font-cormorant: "Cormorant Garamond", Georgia, serif;
-
-    /* Shadcn UI tokens mapped to botanical luxury palette */
-    --background: 38 64% 96%; /* cream #FBF7F0 */
-    --foreground: 33 15% 15%; /* ink #2B2620 */
-
-    --card: 0 0% 100%; /* ivory #FFFFFF */
-    --card-foreground: 33 15% 15%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 33 15% 15%;
-
-    --primary: 38 58% 41%; /* gold-600 #A5792C */
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 42 67% 92%; /* gold-100/sand tint */
-    --secondary-foreground: 38 58% 28%;
-
-    --muted: 42 35% 93%;
-    --muted-foreground: 33 14% 34%; /* deep readable earth #635748 */
-
-    --accent: 42 67% 90%; /* gold-200 tint */
-    --accent-foreground: 38 58% 28%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 38 41% 87%; /* line #EDE3D1 */
-    --input: 38 41% 87%;
-    --ring: 40 54% 48%; /* gold-500 #BE9138 */
-
-    --radius: 1rem;
-  }
-
   html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 84px;
   }
-
   body {
-    @apply bg-cream text-charcoal font-sans antialiased;
+    @apply bg-white font-sans text-[17px] leading-relaxed text-ink antialiased;
   }
-
+  h1, h2, h3 {
+    @apply font-extrabold leading-tight tracking-tight text-ink;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid #241a14;
+    outline-offset: 2px;
+  }
+  /* sections that receive focus after a menu tap: no ring around the whole section */
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
   ::selection {
-    @apply bg-gold-200 text-ink;
+    @apply bg-sun text-ink;
   }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-serif text-ink;
+  /* 16px minimum stops iOS Safari zooming into inputs */
+  input, select, textarea {
+    font-size: 1rem;
   }
 }
 
 @layer components {
-  .section {
-    @apply py-20 md:py-28;
-  }
+  .section { @apply py-14 md:py-20; }
+  .h1 { @apply text-[2.25rem] leading-[1.1] sm:text-5xl lg:text-[3.5rem]; }
+  .h2 { @apply text-[1.75rem] sm:text-4xl; }
+  .h3 { @apply text-lg font-bold sm:text-xl; }
 
-  /* Small gold eyebrow label above section titles */
-  .eyebrow {
-    @apply inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-widest2 text-gold-600;
-  }
-
-  .eyebrow::before,
-  .eyebrow::after {
-    content: "";
-    @apply h-px w-6 bg-gold-400;
-  }
-
-  .heading-xl {
-    @apply font-serif text-4xl leading-[1.08] text-ink sm:text-5xl md:text-6xl;
-  }
-
-  .heading-lg {
-    @apply font-serif text-3xl leading-[1.12] text-ink sm:text-4xl md:text-[2.75rem];
-  }
-
-  .lead {
-    @apply text-base leading-relaxed text-muted sm:text-lg;
-  }
-
+  /* Buttons: rug = book (the one primary action), leaf = WhatsApp, line = everything else */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-ctl px-5 text-base font-bold transition-colors;
   }
+  .btn-book { @apply btn bg-rug text-white hover:bg-rug-dark; }
+  .btn-wa { @apply btn bg-leaf text-white hover:bg-leaf-dark; }
+  .btn-line { @apply btn border-2 border-ink bg-white text-ink hover:bg-shell; }
 
-  .btn-primary {
-    @apply btn bg-gold-600 text-white shadow-goldglow hover:-translate-y-0.5 hover:bg-gold-700;
+  .field { @apply block w-full min-h-[48px] rounded-ctl border border-[#8C8076] bg-white px-3.5 py-2.5 text-ink placeholder:text-soft; }
+  .label { @apply mb-1.5 block text-[15px] font-bold text-ink; }
+  .chip {
+    @apply inline-flex min-h-[44px] items-center justify-center rounded-ctl border border-[#8C8076] bg-white px-3.5 text-[15px] font-semibold text-ink transition-colors hover:border-ink;
   }
-
-  .btn-outline {
-    @apply btn border border-gold-500 bg-transparent text-gold-700 hover:bg-gold-500 hover:text-white;
-  }
-
-  .btn-ghost {
-    @apply btn bg-white/80 text-ink ring-1 ring-line hover:bg-white hover:ring-gold-300;
-  }
-
-  .card {
-    @apply rounded-3xl border border-line bg-white shadow-soft;
-  }
-
-  .link-underline {
-    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-gold-500 after:transition-all after:duration-300 hover:after:w-full;
-  }
+  .chip-on { @apply border-ink bg-ink text-white hover:bg-ink; }
+  .link { @apply font-semibold text-rug underline decoration-2 underline-offset-4 hover:text-rug-dark; }
+  .price { @apply font-bold tabular-nums; }
 }
 
 @layer utilities {
-  .container-tight {
-    @apply mx-auto w-full max-w-5xl px-5 sm:px-6 lg:px-8;
-  }
-
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .divider-gold {
-    height: 1px;
-    background-image: theme("backgroundImage.gold-line");
-  }
-
-  /* Reveal-on-scroll: hidden until .is-visible is toggled by IntersectionObserver */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .pb-safe { padding-bottom: max(0.625rem, env(safe-area-inset-bottom)); }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-  .animate-ken-burns,
-  .animate-float,
-  .animate-fade-up {
-    animation: none !important;
-  }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

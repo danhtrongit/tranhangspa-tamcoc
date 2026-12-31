@@ -1,89 +1,38 @@
-# Trần Hằng Spa — Website (Next.js, song ngữ EN/VI)
+# Trần Hằng Spa Tam Cốc: website
 
-Website giới thiệu & đặt lịch cho **Trần Hằng Spa Massage Tam Cốc**, thiết kế hiện đại, tông
-sáng/gold, tối ưu cho khách quốc tế. Bilingual English (mặc định) + Tiếng Việt.
+Website 5 thứ tiếng (en, vi, de, fr, es) giúp khách đang ở Tam Cốc xem giá, đọc đánh giá Google thật, tìm đường và đặt lịch. Kèm backend lưu lịch đặt và trang quản lý cho lễ tân.
 
-A modern, bilingual (English-first + Vietnamese) marketing & booking site for
-**Tran Hang Spa Massage Tam Coc**, Ninh Binh.
+Next.js 15 (App Router), React 19, TypeScript, Tailwind 3, SQLite có sẵn trong Node (`node:sqlite`, cần Node 22.13 trở lên).
 
-## Tech stack
-
-- **Next.js 15** (App Router) + **React 19** + **TypeScript**
-- **Tailwind CSS 3** (custom gold-on-white design system)
-- Built-in i18n via a `[locale]` route segment + middleware (no external i18n dependency)
-- Google Fonts via `next/font` (Cormorant Garamond + Inter, with Vietnamese subset)
-- SEO: per-page metadata, `hreflang` alternates, `sitemap.xml`, `robots.txt`, JSON-LD `HealthAndBeautyBusiness`
-
-## Getting started
+## Chạy trên máy
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000  (redirects to /en)
-```
-
-Production:
-
-```bash
+ADMIN_PASSWORD=mat-khau-thu-nghiem npm run dev   # http://localhost:3000, quản lý ở /admin
+npm test                                         # test tính giá, giờ, đặt lịch, đăng nhập
 npm run build
-npm run start
 ```
 
-- `/` → auto-redirects to `/en` or `/vi` (based on the browser language / saved preference)
-- English: `/en`, `/en/services`
-- Tiếng Việt: `/vi`, `/vi/services`
+Bản chạy ngoài tên miền thật không tải thẻ Google, nên bấm thử không làm sai số liệu Google Ads.
 
-## Project structure
+**Đưa lên máy chủ, sao lưu, Telegram, GA4, cách dùng /admin:** xem [docs/VAN_HANH.md](docs/VAN_HANH.md).
 
-```
-src/
-  app/
-    [locale]/            # all pages live under a locale segment
-      layout.tsx         # fonts, header/footer, metadata, floating contact
-      page.tsx           # home page (assembles all sections)
-      services/page.tsx  # full price menu
-      not-found.tsx
-    globals.css          # design system + utilities
-    robots.ts, sitemap.ts
-    middleware.ts (../)  # locale detection & redirect  (src/middleware.ts)
-  components/
-    Header, Footer, LanguageSwitcher, FloatingContact, BookingForm, Reveal, icons
-    sections/            # Hero, TrustBar, About, Highlights, WhyUs, Gallery,
-                         # Testimonials, ContactBooking, PriceMenu
-  data/
-    site.ts              # ← contact info, phone, socials, map, hours
-    services.ts          # ← ALL services + prices (in thousands of VND)
-  i18n/
-    config.ts            # locales
-    en.ts, vi.ts         # ← all UI copy (edit text here)
-    dictionaries.ts
-  lib/format.ts          # price / duration formatting
-public/images/           # logo + photos (downloaded from the current site)
-```
+## Muốn sửa gì thì sửa ở đâu
 
-## Where to edit content
-
-| Change | File |
+| Nội dung | File |
 | --- | --- |
-| Phone, email, address, hours, socials, map | `src/data/site.ts` |
-| Services, durations & **prices** | `src/data/services.ts` (prices are in **thousands of VND**, e.g. `400` → 400,000₫) |
-| Any on-screen text (both languages) | `src/i18n/en.ts` and `src/i18n/vi.ts` |
-| Photos / logo | `public/images/…` |
+| Giờ mở cửa, điện thoại, địa chỉ, số sao, mạng xã hội | `src/data/site.ts` |
+| Dịch vụ và giá (đơn vị nghìn đồng, `300` là 300.000₫) | `src/data/services.ts` |
+| Tên dịch vụ tiếng Đức, Pháp, Tây Ban Nha | `src/data/services.i18n.ts` |
+| Ưu đãi 10%: mức giảm, số người của một nhóm, số khách tối đa (áp dụng cho mọi dịch vụ) | `src/data/offer.ts` |
+| Đánh giá Google (ảnh chụp và nguyên văn) | `src/data/reviews.ts`, `public/images/google-reviews/` |
+| Chữ trên web | `src/i18n/{en,vi,de,fr,es}.ts` |
+| Màu, nút, cỡ chữ | `tailwind.config.ts`, `src/app/globals.css` |
+| Mã Google Ads, GA4, sự kiện đo lường | `src/lib/analytics.ts` |
 
-## ⚠️ Before going live — please review
+## Quy ước
 
-1. **Testimonials are placeholders.** The three review quotes in `src/i18n/en.ts` /
-   `vi.ts` (`testimonials.items`) are sample text. Replace them with **real Google /
-   Facebook reviews** before publishing. The 4.9★ / 500+ rating shown is from the
-   spa's real Google listing.
-2. **Messenger link** (`site.messenger`) uses `m.me/tranhangspa.tamcoc` — confirm the
-   page username is correct.
-3. **Some original photos have Vietnamese promo text baked in.** The clean ones are
-   used in prominent places; a few small thumbnails still show the shop sign. Swap in
-   higher-res, text-free photos when available (`public/images/…`).
-4. **Email** shown is `xekeok86@gmail.com` (from the current site) — update if needed.
-
-## Booking
-
-No backend is required. The booking form and floating button compose a pre-filled
-message and open **WhatsApp** (primary), with quick buttons for **Call**, **Zalo**,
-**Messenger**, and an **email** fallback (`mailto:`).
+- Google Ads đang trỏ tới `/en`, `/en/services` và các neo `#body #combos #foot #upper-body #hair-wash #facial #lashes-waxing #nails-hair #nails #head #booking #reviews #contact`. Không đổi tên các neo này.
+- `/review` chuyển thẳng tới trang viết đánh giá Google, dùng để in mã QR.
+- Đánh giá phải là đánh giá thật, chép nguyên văn. Không thêm đánh giá mẫu.
+- Số trong `site.ts` phải khớp hồ sơ Google. Đổi số sao hoặc số đánh giá thì sửa cả `public/og.jpg` và phần `meta` trong `src/i18n`.
