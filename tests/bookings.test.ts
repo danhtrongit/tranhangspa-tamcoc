@@ -29,7 +29,7 @@ test("stores a booking once, however often it is sent", async () => {
   assert.equal(countEvents("total", 7)[0].booking_submit, 1);
 });
 
-test("no answer, then WhatsApp instead: still one booking, with the WhatsApp price", async () => {
+test("no answer, then WhatsApp instead: still one booking", async () => {
   const input = bookingInput({ channel: "request", contact: "+44 7700 900000" });
   await send(input);
   const before = rowCount();
@@ -39,7 +39,7 @@ test("no answer, then WhatsApp instead: still one booking, with the WhatsApp pri
   assert.equal((await response.json()).ok, true);
   assert.equal(created, undefined);
   const row = getBooking(input.code)!;
-  assert.deepEqual([row.channel, row.discount_percent, row.total, row.contact], ["whatsapp", 10, 540_000, "+44 7700 900000"]);
+  assert.deepEqual([row.channel, row.discount_percent, row.total, row.contact], ["whatsapp", 0, 600_000, "+44 7700 900000"]);
   await send(input); // a late copy of the first request does not undo it
   assert.equal(getBooking(input.code)?.channel, "whatsapp");
   assert.equal(rowCount(), before);
@@ -162,7 +162,7 @@ test("the Telegram message has the visit but nothing personal", () => {
   const { text, code } = message({ channel: "request", guests: 3, notes: "Sore back", contact: "+44 7700 900000" });
   for (const part of [
     "KHÁCH ĐANG CHỜ SPA LIÊN HỆ", code, "Mát Xa Hương Thơm (Aroma), 60 phút", "10:00", "Số khách: 3",
-    "810.000₫ (đã giảm 10%, giá gốc 900.000₫)", "Có ghi chú, xem trong trang quản lý", "https://tranhangspatamcoc.com/admin",
+    "900.000₫ (giá niêm yết, chưa trừ giảm giá)", "Có ghi chú, xem trong trang quản lý", "https://tranhangspatamcoc.com/admin",
   ]) assert.ok(text.includes(part), part);
   for (const secret of ["Oliver", "Smith", "7700", "Sore"]) assert.ok(!text.includes(secret), secret);
 

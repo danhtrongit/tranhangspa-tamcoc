@@ -23,7 +23,7 @@ export default function BookingCard({ b, today }: { b: BookingRow; today: string
         </h2>
         <p className="mt-1 break-words text-lg font-bold">{b.name}, {b.guests} khách</p>
         <p>{treatmentLine(b.service_id, b.duration_min) ?? "Khách chưa chọn dịch vụ, cần tư vấn"}</p>
-        <p>{priceLine({ total: b.total, subtotal: b.subtotal, discountPercent: b.discount_percent, isFrom: !!b.price_is_from, guests: b.guests, channel: b.channel })}</p>
+        <p>{priceLine({ total: b.total, subtotal: b.subtotal, discountPercent: b.discount_percent, isFrom: !!b.price_is_from })}</p>
         {b.notes && <p className="mt-2 whitespace-pre-line break-words border-l-4 border-sun pl-3">{b.notes}</p>}
         <Contact b={b} />
         <StatusButtons code={b.code} status={b.status} options={statusOptions} />

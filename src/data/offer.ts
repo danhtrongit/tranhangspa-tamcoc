@@ -1,34 +1,23 @@
 import { allItems } from "./services";
 
-// Offer rules set by the owner (29 Dec 2026, widened to every service on 31 Dec 2026):
-// 10% off EVERY service when booked ahead on WhatsApp, OR for groups of 3+. Never combined. No end date.
-export const OFFER_PERCENT = 10;
-export const OFFER_GROUP_SIZE = 3;
+// The website only shows list prices. It says that booking ahead gets a discount and asks guests to message the spa
+// (owner, 31 Dec 2026). The spa gives the amount itself: never calculate or state it here.
 export const MAX_GUESTS = 30;
 
 export type BookingChannel = "whatsapp" | "request";
 
 export type Quote = {
-  /** thousands of VND, before discount, for all guests */
-  subtotal: number;
-  /** 0 or OFFER_PERCENT */
-  discountPercent: number;
-  /** thousands of VND, after discount, for all guests */
+  /** thousands of VND, list price for all guests */
   total: number;
-  /** true when the service only has a price range: numbers are the lower bound ("from") */
+  /** true when the service only has a price range: the number is the lower bound ("from") */
   isFrom: boolean;
 };
-
-/** The rule itself: also needed when the guest has not chosen a treatment yet, so there is no price. */
-export const offerApplies = (guests: number, channel: BookingChannel) =>
-  channel === "whatsapp" || guests >= OFFER_GROUP_SIZE;
 
 /** Price for `guests` people all taking the same treatment. Null when it cannot be priced. */
 export function getQuote(
   serviceId: string | null | undefined,
   durationMin: number | null | undefined,
   guests: number,
-  channel: BookingChannel,
 ): Quote | null {
   if (!serviceId) return null;
   const item = allItems().find((i) => i.id === serviceId);
@@ -46,7 +35,5 @@ export function getQuote(
     isFrom = true;
   } else return null;
 
-  const subtotal = unit * guests;
-  const discountPercent = offerApplies(guests, channel) ? OFFER_PERCENT : 0;
-  return { subtotal, discountPercent, total: (subtotal * (100 - discountPercent)) / 100, isFrom };
+  return { total: unit * guests, isFrom };
 }

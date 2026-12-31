@@ -5,7 +5,7 @@ export const en = {
     home: {
       title: "Tran Hang Spa Tam Coc | Massage, Head Spa & Nails",
       description:
-        "Massage, head spa and nails in Tam Coc, Ninh Binh. 4.9 stars from 2,900+ Google reviews. Clear prices, 10% off on WhatsApp. Open 8:00–23:30.",
+        "Massage, head spa and nails in Tam Coc, Ninh Binh. 4.9 stars from 2,900+ Google reviews. Clear prices, discount when you book ahead. Open 8:00–23:30.",
     },
     services: {
       title: "Prices | Tran Hang Spa Tam Coc",
@@ -28,7 +28,7 @@ export const en = {
     closedNow: "Closed now, opens at {open}",
     openDaily: "Open daily {open}–{close}",
     skipToContent: "Skip to content",
-    whatsappGreeting: "Hi! I'd like to book with the 10% WhatsApp offer.",
+    whatsappGreeting: "Hi! I'd like to book ahead. Could you tell me about the discount?",
   },
 
   nav: {
@@ -50,8 +50,8 @@ export const en = {
   },
 
   offer: {
-    title: "10% off everything",
-    body: "Message us on WhatsApp before you come, or visit as a group of 3 or more. One offer per booking.",
+    title: "Discount when you book ahead",
+    body: "Message us on WhatsApp to find out more.",
   },
 
   popular: {
@@ -104,7 +104,7 @@ export const en = {
     title: "Good to know",
     items: [
       { q: "Do I need to book?", a: "No, you can walk in any day between 8:00 and 23:30. Book ahead if you want a fixed time." },
-      { q: "How do I get the 10% off?", a: "Message us on WhatsApp before you come, or come as a group of 3 or more. It applies to every service, combos and nails included. One 10% discount per booking." },
+      { q: "Is there a discount?", a: "Yes, when you book ahead. Message us on WhatsApp to find out more." },
       { q: "Can we come as a couple or a group?", a: "Yes. We can look after up to 30 guests at the same time. Tell us how many you are when you book." },
       { q: "Can I choose how strong the massage is?", a: "Yes. Tell your therapist strong, medium or gentle, and say so at any time if you want it changed." },
       { q: "I have an injury or I am pregnant. Can I still come?", a: "Please tell us before you book so we can say whether a treatment is suitable. If you are unsure, ask your doctor first." },
@@ -113,7 +113,7 @@ export const en = {
 
   booking: {
     title: "Book your visit",
-    offerNote: "Book on WhatsApp: 10% off everything",
+    offerNote: "Discount when you book ahead. Message us to find out more.",
     treatment: "Treatment",
     helpMeChoose: "Not sure yet, help me choose",
     duration: "How long?",
@@ -133,7 +133,6 @@ export const en = {
     notes: "Anything we should know? (optional)",
     notesPlaceholder: "Injuries, different treatments for each guest…",
     total: "Total",
-    discountLine: "{percent}% off included",
     priceFrom: "Price depends on the style you choose",
     fromPrice: "from {price}",
     close: "Close",
@@ -171,7 +170,6 @@ export const en = {
       name: "Name",
       notes: "Notes",
       total: "Price on website",
-      offerOnly: "{percent}% off the treatment I choose",
       code: "Code",
       undecided: "Please help me choose",
     },
@@ -183,7 +181,7 @@ export const en = {
     categories: "Categories",
     popular: "Popular",
     signature: "Our speciality",
-    offerTag: "10% off on WhatsApp",
+    offerTag: "Discount when you book ahead",
     printedMenu: "See the printed menu (12 pages)",
     printedMenuPage: "Printed menu, page {n} of 12",
     prevPage: "Previous page",

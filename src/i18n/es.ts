@@ -6,7 +6,7 @@ export const es: Dictionary = {
     home: {
       title: "Masaje en Tam Coc, head spa y uñas | Tran Hang Spa",
       description:
-        "Masajes, head spa y uñas en Tam Coc, Ninh Binh. 4,9 estrellas en más de 2.900 reseñas de Google. Precios claros, 10 % menos por WhatsApp. 8:00–23:30.",
+        "Masajes, head spa y uñas en Tam Coc, Ninh Binh. 4,9 estrellas en más de 2.900 reseñas de Google. Precios claros, descuento si reservas con antelación. 8:00–23:30.",
     },
     services: {
       title: "Masaje en Tam Coc: todos los precios | Tran Hang Spa",
@@ -29,7 +29,7 @@ export const es: Dictionary = {
     closedNow: "Cerrado ahora, abre a las {open}",
     openDaily: "Abierto todos los días {open}–{close}",
     skipToContent: "Ir al contenido",
-    whatsappGreeting: "¡Hola! Me gustaría reservar con el 10 % de descuento por WhatsApp.",
+    whatsappGreeting: "¡Hola! Me gustaría reservar con antelación. ¿Me contáis más sobre el descuento?",
   },
 
   nav: {
@@ -51,8 +51,8 @@ export const es: Dictionary = {
   },
 
   offer: {
-    title: "10 % de descuento en todo",
-    body: "Escríbenos por WhatsApp antes de venir, o ven en grupo de 3 o más. Un solo descuento por reserva.",
+    title: "Descuento si reservas con antelación",
+    body: "Escríbenos por WhatsApp para saber más.",
   },
 
   popular: {
@@ -105,7 +105,7 @@ export const es: Dictionary = {
     title: "Antes de venir",
     items: [
       { q: "¿Tengo que reservar?", a: "No, puedes venir sin cita cualquier día entre las 8:00 y las 23:30. Reserva antes si quieres una hora fija." },
-      { q: "¿Cómo consigo el 10 % de descuento?", a: "Escríbenos por WhatsApp antes de venir, o ven en grupo de 3 o más. Se aplica a todos los servicios, también a combos y uñas. Un solo descuento del 10 % por reserva." },
+      { q: "¿Hay algún descuento?", a: "Sí, si reservas con antelación. Escríbenos por WhatsApp para saber más." },
       { q: "¿Podemos ir en pareja o en grupo?", a: "Sí. Podemos atender hasta 30 personas a la vez. Al reservar, indica cuántas personas vienen." },
       { q: "¿Puedo elegir la intensidad del masaje?", a: "Sí. Pídelo fuerte, medio o suave, y si quieres cambiar, dilo en cualquier momento." },
       { q: "Tengo una lesión o estoy embarazada. ¿Puedo ir?", a: "Cuéntanoslo antes de reservar para que podamos decirte si el tratamiento es adecuado. Si tienes dudas, consulta primero con tu médico." },
@@ -114,7 +114,7 @@ export const es: Dictionary = {
 
   booking: {
     title: "Reserva tu visita",
-    offerNote: "Reserva por WhatsApp: 10 % menos en todo",
+    offerNote: "Descuento si reservas con antelación. Escríbenos para saber más.",
     treatment: "Tratamiento",
     helpMeChoose: "Aún no lo sé, necesito ayuda",
     duration: "¿Cuánto tiempo?",
@@ -134,7 +134,6 @@ export const es: Dictionary = {
     notes: "¿Algo que debamos saber? (opcional)",
     notesPlaceholder: "Lesiones, un tratamiento distinto para cada persona…",
     total: "Precio total",
-    discountLine: "{percent} % de descuento incluido",
     priceFrom: "El precio depende de lo que elijas",
     fromPrice: "desde {price}",
     close: "Cerrar",
@@ -172,7 +171,6 @@ export const es: Dictionary = {
       name: "Nombre",
       notes: "Notas",
       total: "Precio en la web",
-      offerOnly: "{percent} % de descuento en el tratamiento que elija",
       code: "Código",
       undecided: "Necesito ayuda para elegir",
     },
@@ -184,7 +182,7 @@ export const es: Dictionary = {
     categories: "Categorías",
     popular: "Muy pedido",
     signature: "Nuestra especialidad",
-    offerTag: "10 % menos por WhatsApp",
+    offerTag: "Descuento si reservas con antelación",
     printedMenu: "Ver la carta impresa (12 páginas)",
     printedMenuPage: "Carta impresa, página {n} de 12",
     prevPage: "Página anterior",

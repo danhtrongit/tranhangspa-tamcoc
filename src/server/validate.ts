@@ -86,14 +86,14 @@ export function validateBooking(
 
   if (bad.size) return { ok: false, fields: [...bad] };
 
-  const quote = getQuote(service?.id, durationMin, guests, channel);
+  const quote = getQuote(service?.id, durationMin, guests);
   const gclid = asObject(b.attribution).gclid;
   return {
     ok: true,
     booking: {
       code, locale: locale as Locale, channel, serviceId: service?.id ?? null, durationMin, date, time, guests, name, contact, notes,
-      subtotal: quote && Math.round(quote.subtotal * 1000),
-      discountPercent: quote?.discountPercent ?? 0,
+      subtotal: quote && Math.round(quote.total * 1000),
+      discountPercent: 0,
       total: quote && Math.round(quote.total * 1000),
       priceIsFrom: quote?.isFrom ?? false,
       gclid: adsConsent && typeof gclid === "string" && /^[\w-]{10,200}$/.test(gclid) ? gclid : null,

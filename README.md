@@ -24,7 +24,7 @@ Bản chạy ngoài tên miền thật không tải thẻ Google, nên bấm th�
 | Giờ mở cửa, điện thoại, địa chỉ, số sao, mạng xã hội | `src/data/site.ts` |
 | Dịch vụ và giá (đơn vị nghìn đồng, `300` là 300.000₫) | `src/data/services.ts` |
 | Tên dịch vụ tiếng Đức, Pháp, Tây Ban Nha | `src/data/services.i18n.ts` |
-| Ưu đãi 10%: mức giảm, số người của một nhóm, số khách tối đa (áp dụng cho mọi dịch vụ) | `src/data/offer.ts` |
+| Số khách tối đa mỗi lần đặt (web chỉ hiện giá niêm yết, không tính giảm giá) | `src/data/offer.ts` |
 | Đánh giá Google (ảnh chụp và nguyên văn) | `src/data/reviews.ts`, `public/images/google-reviews/` |
 | Chữ trên web | `src/i18n/{en,vi,de,fr,es}.ts` |
 | Màu, nút, cỡ chữ | `tailwind.config.ts`, `src/app/globals.css` |

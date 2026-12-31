@@ -75,8 +75,8 @@ export async function receiveBooking(request: Request): Promise<{ response: Resp
 }
 
 /**
- * "Send request" got no answer in time but was stored, and the guest then chose WhatsApp: same booking, now with the
- * WhatsApp price. Only for the very same visit, and nothing the guest typed is changed.
+ * "Send request" got no answer in time but was stored, and the guest then chose WhatsApp: same booking, now on
+ * WhatsApp. Only for the very same visit, and nothing the guest typed is changed.
  */
 function switchToWhatsapp(old: BookingRow, b: ValidBooking) {
   const same = old.channel === "request" && b.channel === "whatsapp" && old.status === "new" && old.name === b.name &&

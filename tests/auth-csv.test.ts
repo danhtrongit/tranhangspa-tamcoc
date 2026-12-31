@@ -72,7 +72,7 @@ test("exports: BOM for Excel, and no personal data in the Google Ads file", () =
   assert.ok(csv.includes("'=Hằng"));
   assert.equal(adsConversionsCsv([row]).trim().split("\r\n").length, 1); // not arrived yet
   const ads = adsConversionsCsv([{ ...row, status: "arrived" }]);
-  assert.ok(ads.includes("Cj0KCQiA_test-123,Khach den spa,") && ads.includes("+07:00,540000,VND,"));
+  assert.ok(ads.includes("Cj0KCQiA_test-123,Khach den spa,") && ads.includes("+07:00,600000,VND,"));
   assert.ok(!ads.includes("Hằng"));
   assert.equal(spaTimestamp("2026-12-31T17:30:00.000Z"), "2027-01-01 00:30:00+07:00");
 });

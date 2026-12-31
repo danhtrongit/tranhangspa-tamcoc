@@ -2,29 +2,29 @@ import { priceLine } from "@/server/labels";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getQuote } from "@/data/offer";
-import { allItems } from "@/data/services";
+import { de } from "@/i18n/de";
+import { en } from "@/i18n/en";
+import { es } from "@/i18n/es";
+import { fr } from "@/i18n/fr";
+import { vi } from "@/i18n/vi";
 import { addDays, dateValue, dayButton, isOpenNow, spaNow, timeSlots } from "@/lib/booking/time";
 
-test("WhatsApp gives 10% off, a web request does not", () => {
-  assert.deepEqual(getQuote("aroma-massage", 60, 2, "whatsapp"), { subtotal: 600, discountPercent: 10, total: 540, isFrom: false });
-  assert.deepEqual(getQuote("aroma-massage", 60, 2, "request"), { subtotal: 600, discountPercent: 0, total: 600, isFrom: false });
+test("the website shows list prices, without any discount", () => {
+  assert.deepEqual(getQuote("aroma-massage", 60, 2), { total: 600, isFrom: false });
+  assert.equal(getQuote("aroma-massage", 60, 3)?.total, 900);
+  assert.equal(getQuote("gel-polish", null, 1)?.total, 250);
+  assert.deepEqual(getQuote("haircut-men", null, 1), { total: 250, isFrom: true }); // a price range is a lower bound
 });
 
-test("a group of 3 gets 10% on any channel, and never 20%", () => {
-  assert.equal(getQuote("aroma-massage", 60, 3, "request")?.total, 810);
-  assert.equal(getQuote("aroma-massage", 60, 3, "whatsapp")?.total, 810);
-});
-
-test("nails and combos get the discount too; a price range is a lower bound", () => {
-  assert.equal(getQuote("gel-polish", null, 1, "whatsapp")?.total, 225);
-  assert.equal(getQuote("combo-1", allItems().find((i) => i.id === "combo-1")!.durations![0].min, 1, "whatsapp")?.discountPercent, 10);
-  assert.deepEqual(getQuote("haircut-men", null, 1, "whatsapp"), { subtotal: 250, discountPercent: 10, total: 225, isFrom: true });
+test("no page text states a percentage", () => {
+  for (const [locale, dict] of Object.entries({ en, vi, de, fr, es }))
+    assert.doesNotMatch(JSON.stringify(dict), /\d\s*%|\{percent\}/, locale);
 });
 
 test("no price for an unknown treatment or duration", () => {
-  assert.equal(getQuote("nope", 60, 1, "whatsapp"), null);
-  assert.equal(getQuote("aroma-massage", 61, 1, "whatsapp"), null);
-  assert.equal(getQuote(null, null, 1, "whatsapp"), null);
+  assert.equal(getQuote("nope", 60, 1), null);
+  assert.equal(getQuote("aroma-massage", 61, 1), null);
+  assert.equal(getQuote(null, null, 1), null);
 });
 
 test("the spa clock is Vietnam time", () => {
@@ -58,9 +58,9 @@ test("date field: only a usable date counts", () => {
   for (const bad of ["", "12027-01-05", "2027-1-5"]) assert.equal(dateValue(bad), "");
 });
 
-test("undecided guests: reception still sees who gets the 10%", () => {
-  const open = { total: null, subtotal: null, discountPercent: 0, isFrom: false };
-  assert.match(priceLine({ ...open, guests: 1, channel: "whatsapp" }), /giảm 10%/);
-  assert.match(priceLine({ ...open, guests: 3, channel: "request" }), /giảm 10%/);
-  assert.doesNotMatch(priceLine({ ...open, guests: 2, channel: "request" }), /giảm/);
+test("reception sees the list price, and the old price of guests who were shown a discount", () => {
+  const p = { total: 600_000, subtotal: 600_000, discountPercent: 0, isFrom: false };
+  assert.equal(priceLine(p), "600.000₫ (giá niêm yết, chưa trừ giảm giá)");
+  assert.equal(priceLine({ ...p, total: 540_000, discountPercent: 10 }), "540.000₫ (đã giảm 10%, giá gốc 600.000₫)");
+  assert.equal(priceLine({ ...p, total: null, subtotal: null }), "Chưa có giá, cần tư vấn");
 });

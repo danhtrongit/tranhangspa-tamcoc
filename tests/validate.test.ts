@@ -17,7 +17,7 @@ test("a normal booking passes and the price is computed on the server", () => {
   const r = check({ total: 1, price: 1 });
   assert.ok(r.ok);
   assert.equal(r.booking.subtotal, 600_000);
-  assert.equal(r.booking.total, 540_000);
+  assert.equal(r.booking.total, 600_000);
 });
 
 test("bad values are named", () => {
@@ -59,7 +59,7 @@ test("undecided guests and treatments without duration", () => {
   const undecided = check({ serviceId: null, durationMin: null });
   assert.ok(undecided.ok && undecided.booking.total === null);
   const nails = check({ serviceId: "gel-polish", durationMin: null });
-  assert.ok(nails.ok && nails.booking.total === 450_000);
+  assert.ok(nails.ok && nails.booking.total === 500_000);
 });
 
 test("gclid is kept only with advertising consent", () => {

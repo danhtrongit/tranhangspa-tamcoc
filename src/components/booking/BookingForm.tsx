@@ -6,7 +6,7 @@ import { ChevronDown, Minus, Plus } from "lucide-react";
 import { WhatsappIcon } from "@/components/icons";
 import type { Dictionary } from "@/i18n/en";
 import { intlLocale, type Locale } from "@/i18n/config";
-import { getQuote, MAX_GUESTS, OFFER_PERCENT, offerApplies, type BookingChannel } from "@/data/offer";
+import { getQuote, MAX_GUESTS, type BookingChannel } from "@/data/offer";
 import { whatsappLink } from "@/data/site";
 import { track } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
@@ -85,7 +85,7 @@ export default function BookingForm({ locale, t, services, request, onDone, onCl
   const service = services.find((s) => s.id === serviceId);
   const slots = date ? timeSlots(date, durationMin, now) : [];
   const pickedTime = slots.includes(time) ? time : ""; // a slot can expire, or not fit a longer treatment
-  const quote = getQuote(serviceId, durationMin, guests, channel);
+  const quote = getQuote(serviceId, durationMin, guests);
 
   function chooseService(nextId: string, minutes?: number) {
     const next = services.find((s) => s.id === nextId);
@@ -153,9 +153,7 @@ export default function BookingForm({ locale, t, services, request, onDone, onCl
     if (notes.trim()) summary.push([m.notes, notes.trim()]);
     if (quote && price) {
       const amount = quote.isFrom ? fill(t.fromPrice, { price }) : price;
-      summary.push([m.total, quote.discountPercent ? `${amount} (${fill(t.discountLine, { percent: quote.discountPercent })})` : amount]);
-    } else if (offerApplies(guests, channel)) {
-      summary.push([m.total, fill(m.offerOnly, { percent: OFFER_PERCENT })]);
+      summary.push([m.total, amount]);
     }
     const lines = [...summary, [m.code, code]];
     if (service) lines[0] = [m.treatment, treatmentLabel(service, durationMin, locale, true)];
@@ -261,7 +259,7 @@ export default function BookingForm({ locale, t, services, request, onDone, onCl
                     if (value !== "other") setNearDate(itsDate);
                   });
                   // Tapped: open the calendar right away. Arrow keys: leave the focus where it is.
-                  if (value === "other" && tapped.current) openPicker(dateRef.current);
+                  if (value === "other" && tapped.current) afterPaint(() => openPicker(dateRef.current));
                   tapped.current = false;
                 }}
               >
@@ -384,15 +382,7 @@ export default function BookingForm({ locale, t, services, request, onDone, onCl
           <div className="mb-2.5 flex items-baseline justify-between gap-3">
             <span className="font-bold">{t.total}</span>
             <span className="text-right leading-snug">
-              {quote.discountPercent > 0 && (
-                <s className="mr-2 text-[15px] tabular-nums text-soft">{formatVnd(quote.subtotal, locale)}</s>
-              )}
               <span className="price text-xl">{quote.isFrom ? fill(t.fromPrice, { price }) : price}</span>
-              {quote.discountPercent > 0 && (
-                <span className="block text-[15px] font-semibold text-leaf">
-                  {fill(t.discountLine, { percent: quote.discountPercent })}
-                </span>
-              )}
               {quote.isFrom && <span className="block text-[15px] text-soft">{t.priceFrom}</span>}
             </span>
           </div>
@@ -422,6 +412,11 @@ export default function BookingForm({ locale, t, services, request, onDone, onCl
       </div>
     </form>
   );
+}
+
+/** The date field has only just been added: before it is painted, Chrome opens the calendar in the corner of the screen. */
+function afterPaint(run: () => void) {
+  requestAnimationFrame(() => requestAnimationFrame(run));
 }
 
 function openPicker(input: HTMLInputElement | null) {

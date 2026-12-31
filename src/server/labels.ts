@@ -1,4 +1,3 @@
-import { OFFER_PERCENT, offerApplies, type BookingChannel } from "@/data/offer";
 import { allItems } from "@/data/services";
 import { site } from "@/data/site";
 import { intlLocale, localeNames, type Locale } from "@/i18n/config";
@@ -39,12 +38,13 @@ export function longDate(date: string, locale: Locale = "vi"): string {
 }
 
 export function priceLine(p: {
-  total: number | null; subtotal: number | null; discountPercent: number; isFrom: boolean; guests: number; channel: BookingChannel;
+  total: number | null; subtotal: number | null; discountPercent: number; isFrom: boolean;
 }): string {
   if (p.total === null || p.subtotal === null)
-    return `Chưa có giá, cần tư vấn${offerApplies(p.guests, p.channel) ? ` (khách được giảm ${OFFER_PERCENT}%)` : ""}`;
+    return "Chưa có giá, cần tư vấn";
   const total = `${p.isFrom ? "Từ " : ""}${formatVnd(p.total / 1000, "vi")}`;
-  return p.discountPercent ? `${total} (đã giảm ${p.discountPercent}%, giá gốc ${formatVnd(p.subtotal / 1000, "vi")})` : total;
+  // Only bookings from before 31 Dec 2026, 14:00 have a discount: those guests saw that price on the website.
+  return p.discountPercent ? `${total} (đã giảm ${p.discountPercent}%, giá gốc ${formatVnd(p.subtotal / 1000, "vi")})` : `${total} (giá niêm yết, chưa trừ giảm giá)`;
 }
 
 type Confirmation = { hello: string; confirmed: string; guests: string; total: string; from: string; code: string; address: string; bye: string };
@@ -81,7 +81,7 @@ const places: Record<string, string> = {
   hero: "Trang chủ, khung đầu tiên",
   home: "Trang chủ, danh sách nổi bật",
   services: "Trang bảng giá",
-  offer: "Khung ưu đãi 10%",
+  offer: "Khung ưu đãi",
   find_us: "Mục Đường đi",
   find_us_map: "Mục Đường đi, bản đồ",
   reviews_read: "Mục Đánh giá, đọc trên Google",

@@ -5,7 +5,7 @@ export const vi: Dictionary = {
     home: {
       title: "Trần Hằng Spa Tam Cốc | Massage, Gội dưỡng sinh & Nail",
       description:
-        "Massage, gội dưỡng sinh và nail tại Tam Cốc, Ninh Bình. 4,9 sao từ hơn 2.900 đánh giá Google. Giá rõ ràng, giảm 10% qua WhatsApp. Mở 8:00–23:30.",
+        "Massage, gội dưỡng sinh và nail tại Tam Cốc, Ninh Bình. 4,9 sao từ hơn 2.900 đánh giá Google. Giá rõ ràng, giảm giá khi đặt lịch trước. Mở 8:00–23:30.",
     },
     services: {
       title: "Bảng giá | Trần Hằng Spa Tam Cốc",
@@ -28,7 +28,7 @@ export const vi: Dictionary = {
     closedNow: "Đang đóng cửa, mở lại lúc {open}",
     openDaily: "Mở cửa mỗi ngày {open}–{close}",
     skipToContent: "Đến nội dung chính",
-    whatsappGreeting: "Xin chào! Tôi muốn đặt lịch với ưu đãi giảm 10% qua WhatsApp.",
+    whatsappGreeting: "Xin chào! Tôi muốn đặt lịch trước. Cho tôi hỏi về giảm giá nhé.",
   },
 
   nav: {
@@ -50,8 +50,8 @@ export const vi: Dictionary = {
   },
 
   offer: {
-    title: "Giảm 10% mọi dịch vụ",
-    body: "Nhắn WhatsApp trước khi đến, hoặc đi nhóm từ 3 người. Mỗi lần đặt áp dụng một ưu đãi.",
+    title: "Giảm giá khi đặt lịch trước",
+    body: "Nhắn WhatsApp cho spa để biết thêm.",
   },
 
   popular: {
@@ -104,7 +104,7 @@ export const vi: Dictionary = {
     title: "Nên biết trước khi đến",
     items: [
       { q: "Có cần đặt trước không?", a: "Không, bạn có thể ghé bất kỳ ngày nào từ 8:00 đến 23:30. Nếu muốn giờ cố định thì bạn nên đặt trước." },
-      { q: "Làm sao để được giảm 10%?", a: "Nhắn WhatsApp trước khi đến, hoặc đi nhóm từ 3 người. Ưu đãi áp dụng cho mọi dịch vụ, kể cả combo và nail. Mỗi lần đặt được giảm 10% một lần, không cộng dồn." },
+      { q: "Spa có giảm giá không?", a: "Có, khi bạn đặt lịch trước. Nhắn WhatsApp cho spa để biết thêm." },
       { q: "Đi cặp đôi hoặc đi nhóm được không?", a: "Được. Spa phục vụ được tối đa 30 khách cùng lúc. Khi đặt, bạn nhớ ghi số người." },
       { q: "Có chọn được lực massage không?", a: "Có. Bạn nói với kỹ thuật viên mạnh, vừa hay nhẹ, và cứ báo bất cứ lúc nào nếu muốn đổi." },
       { q: "Tôi đang bị chấn thương hoặc mang thai thì sao?", a: "Bạn hãy báo trước khi đặt để spa cho biết dịch vụ nào phù hợp. Nếu chưa chắc, hãy hỏi bác sĩ trước." },
@@ -113,7 +113,7 @@ export const vi: Dictionary = {
 
   booking: {
     title: "Đặt lịch",
-    offerNote: "Đặt qua WhatsApp: giảm 10% mọi dịch vụ",
+    offerNote: "Giảm giá khi đặt lịch trước. Nhắn spa để biết thêm.",
     treatment: "Dịch vụ",
     helpMeChoose: "Chưa biết chọn gì, nhờ spa tư vấn",
     duration: "Bao lâu?",
@@ -133,7 +133,6 @@ export const vi: Dictionary = {
     notes: "Có gì cần spa biết không? (không bắt buộc)",
     notesPlaceholder: "Chỗ đau, mỗi khách một dịch vụ khác nhau…",
     total: "Tổng cộng",
-    discountLine: "Đã giảm {percent}%",
     priceFrom: "Giá tuỳ kiểu bạn chọn",
     fromPrice: "từ {price}",
     close: "Đóng",
@@ -171,7 +170,6 @@ export const vi: Dictionary = {
       name: "Tên",
       notes: "Ghi chú",
       total: "Giá trên web",
-      offerOnly: "Giảm {percent}% cho dịch vụ tôi chọn",
       code: "Mã",
       undecided: "Nhờ spa tư vấn",
     },
@@ -183,7 +181,7 @@ export const vi: Dictionary = {
     categories: "Nhóm dịch vụ",
     popular: "Được chọn nhiều",
     signature: "Đặc trưng của spa",
-    offerTag: "Giảm 10% qua WhatsApp",
+    offerTag: "Giảm giá khi đặt lịch trước",
     printedMenu: "Xem menu in (12 trang)",
     printedMenuPage: "Menu in, trang {n} trên 12",
     prevPage: "Trang trước",
